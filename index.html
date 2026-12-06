@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>velrvn — portfolio in development</title>
+<meta name="description" content="This portfolio is currently in development. In the meantime, check out mesa. — the latest project by velrvn.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' fill='%232563eb'/><text x='50' y='70' font-family='Consolas,monospace' font-size='56' text-anchor='middle' fill='%23ffffff'>v</text></svg>">
+<style>
+  :root {
+    --bg: #fcfaf8;
+    --ink: #0f0f0f;
+    --ink-soft: rgba(15, 15, 15, 0.55);
+    --ink-faint: rgba(15, 15, 15, 0.08);
+    --blue: #2563eb;
+    --blue-deep: #1d4ed8;
+    --mono: "Consolas", "Cascadia Mono", Menlo, Monaco, "Ubuntu Mono", "Liberation Mono", "Courier New", monospace;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--mono);
+    font-size: 15px;
+    line-height: 1.5;
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  /* selection matches the mesa. highlight */
+  ::selection { background: var(--blue); color: #ffffff; }
+
+  /* grain overlay */
+  body::after {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 1000;
+    opacity: 0.04;
+    mix-blend-mode: overlay;
+    background-image:
+      radial-gradient(circle at 20% 25%, rgba(255,255,255,0.08) 0 1px, transparent 1px),
+      radial-gradient(circle at 75% 65%, rgba(0,0,0,0.12) 0 1px, transparent 1px);
+    background-size: 192px 192px;
+  }
+
+  /* ===== NAVIGATION ===== */
+  nav {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 100;
+    padding: 18px 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+  }
+  .nav-brand {
+    font-family: var(--mono);
+    font-size: 16px;
+    text-decoration: none;
+    color: var(--ink);
+    transition: opacity 0.3s ease;
+  }
+  .nav-brand:hover { opacity: 0.6; }
+
+  /* mini mesa. mark in nav */
+  .mesa-mini {
+    display: inline-block;
+    background: var(--blue);
+    color: #ffffff;
+    font-family: var(--mono);
+    font-size: 13px;
+    line-height: 1.4;
+    padding: 3px 9px;
+    text-decoration: none;
+    transition: background 0.25s ease;
+  }
+  .mesa-mini:hover { background: var(--blue-deep); }
+
+  /* ===== STAGE ===== */
+  .stage {
+    position: relative;
+    min-height: 100vh;
+    min-height: 100svh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 120px 24px 100px;
+  }
+
+  .content {
+    position: relative;
+    z-index: 1;
+    max-width: 860px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .eyebrow {
+    font-size: 13px;
+    opacity: 0.5;
+    letter-spacing: 0.02em;
+  }
+
+  .title {
+    font-family: var(--mono);
+    font-size: clamp(30px, 7vw, 72px);
+    line-height: 1.15;
+    letter-spacing: -0.01em;
+    font-weight: 400;
+    margin-top: 22px;
+  }
+  .title .accent { color: var(--blue); }
+
+  /* thin indeterminate progress line */
+  .progress {
+    width: min(420px, 78vw);
+    height: 1px;
+    background: var(--ink-faint);
+    margin-top: 40px;
+    position: relative;
+    overflow: hidden;
+  }
+  .progress::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: -40%;
+    width: 40%;
+    height: 100%;
+    background: var(--blue);
+    opacity: 0.8;
+    animation: scan 2.2s cubic-bezier(0.45, 0, 0.55, 1) infinite;
+  }
+  @keyframes scan {
+    0%   { left: -40%; }
+    100% { left: 100%; }
+  }
+
+  .note {
+    margin-top: 34px;
+    font-size: 14px;
+    opacity: 0.6;
+    max-width: 460px;
+  }
+
+  /* ===== MESA CTA ===== */
+  .cta {
+    margin-top: 18px;
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    text-decoration: none;
+    color: var(--ink);
+    cursor: pointer;
+    transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+  .cta:hover { transform: translateY(-4px); }
+  .cta-row {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+
+  /* the mesa. brand mark — white consolas on a blue rectangle */
+  .mesa-mark {
+    display: inline-block;
+    background: var(--blue);
+    color: #ffffff;
+    font-family: var(--mono);
+    font-size: clamp(32px, 5vw, 44px);
+    line-height: 1.2;
+    padding: 4px 16px 6px;
+    transition: background 0.25s ease;
+  }
+  .cta:hover .mesa-mark { background: var(--blue-deep); }
+
+  .cta-arrow {
+    width: 26px;
+    height: 26px;
+    flex-shrink: 0;
+    transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+  .cta:hover .cta-arrow { transform: translate(3px, -3px); }
+
+  .cta-url {
+    font-size: 12px;
+    letter-spacing: 0.04em;
+    opacity: 0.5;
+  }
+
+  /* ===== FOOTER ===== */
+  footer {
+    position: absolute;
+    bottom: 22px;
+    left: 0;
+    right: 0;
+    text-align: center;
+    font-size: 11px;
+    letter-spacing: 0.02em;
+    opacity: 0.5;
+    transition: opacity 0.3s ease;
+    z-index: 1;
+  }
+  footer:hover { opacity: 0.8; }
+
+  /* ===== ENTRANCE ===== */
+  .fx { animation: fadeUp 1s cubic-bezier(0.22, 1, 0.36, 1) both; }
+  .d1 { animation-delay: 0.10s; }
+  .d2 { animation-delay: 0.25s; }
+  .d3 { animation-delay: 0.40s; }
+  .d4 { animation-delay: 0.55s; }
+  .d5 { animation-delay: 0.70s; }
+  .d6 { animation-delay: 0.90s; }
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(26px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  /* ===== MOBILE ===== */
+  @media (max-width: 640px) {
+    nav { padding: 16px 18px; }
+    .stage { padding: 110px 20px 90px; }
+    .note { font-size: 13px; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAVIGATION -->
+<nav>
+  <p class="nav-brand">velrvn</p>
+</nav>
+
+<!-- STAGE -->
+<main class="stage">
+  <div class="content">
+
+    <h1 class="title fx d2">portfolio in<br>development<span class="accent">.</span></h1>
+
+    <div class="progress fx d3" aria-hidden="true"></div>
+
+    <p class="note fx d4">in the meantime, check out my latest project:</p>
+
+    <a href="https://mesa.velrvn.com" class="cta fx d5">
+      <span class="cta-row">
+        <span class="mesa-mark">mesa.</span>
+        <svg class="cta-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M7 17 L17 7 M9 7 H17 V15"/>
+        </svg>
+      </span>
+      <span class="cta-url">mesa.velrvn.com</span>
+    </a>
+  </div>
+
+  <footer class="fx d6">© <span id="year">2026</span> velrvn — all rights reserved</footer>
+</main>
+
+</body>
+</html>
