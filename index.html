@@ -349,7 +349,6 @@ noscript .ns{padding:2rem 1rem;font:600 14px/1.45 sans-serif;color:#fff}
 <script>
 const IMG_EXT = ".png";
 const HOME_COUNT = 2;
-const CACHE_BUSTER = "?v=" + Date.now();
 
 const CONFIG = {
   name: "Marvel Ravindra",
@@ -467,11 +466,14 @@ const INFO = {
   ]
 };
 
-const imgFor = (w) => ({
-  cover: `${w.folder}/cover${IMG_EXT}${CACHE_BUSTER}`,
-  hero:  `${w.folder}/image1${IMG_EXT}${CACHE_BUSTER}`,
-  shots: [`${w.folder}/image2${IMG_EXT}${CACHE_BUSTER}`, `${w.folder}/image3${IMG_EXT}${CACHE_BUSTER}`]
-});
+const imgFor = (w) => {
+  const base = `https://raw.githubusercontent.com/velrvn/velrvn.github.io/main/${w.folder}`;
+  return {
+    cover: `${base}/cover${IMG_EXT}`,
+    hero:  `${base}/image1${IMG_EXT}`,
+    shots: [`${base}/image2${IMG_EXT}`, `${base}/image3${IMG_EXT}`]
+  };
+};
 
 const cardHTML = (w) => `
   <article class="card ${w.size} reveal">
