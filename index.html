@@ -9,16 +9,8 @@
 <meta property="og:title" content="Marvel Ravindra"/>
 <meta property="og:description" content="I design and create websites for brands, businesses and communities."/>
 <meta property="og:type" content="website"/>
-<!-- blank favicon: no icon in the browser tab -->
 <link rel="icon" href="data:,"/>
 <style>
-/* ============================================================
-   FONTS (local, from the fonts/ folder next to index.html)
-   Only two files are loaded: MEDIUM + BOLD.
-   Note: the folder has SEMIBOLDITALIC but no upright SEMIBOLD,
-   so BOLD carries the 600 weight look. If you later add
-   SFPRODISPLAYSEMIBOLD.OTF, swap the src in the second face.
-============================================================ */
 @font-face{
   font-family:'SF Pro Display';
   src:url('fonts/SFPRODISPLAYMEDIUM.OTF') format('opentype');
@@ -30,9 +22,6 @@
   font-weight:600 900;font-style:normal;font-display:swap;
 }
 
-/* ============================================================
-   0. RESET + TOKENS (dark everywhere)
-============================================================ */
 *,*::before,*::after{margin:0;padding:0;border:0;box-sizing:border-box}
 article,aside,details,figcaption,figure,footer,header,main,menu,nav,section{display:block}
 ol,ul{list-style:none}
@@ -63,7 +52,6 @@ html{
 @media (min-width:768px){html{font-size:30px}}
 @media (min-width:1280px){html{font-size:32px}}
 
-/* Base weight is 600 everywhere. Hierarchy comes from color. */
 body{
   position:relative;
   isolation:isolate;
@@ -78,9 +66,6 @@ body::before{
 }
 ::selection{background:var(--accent);color:#fff}
 
-/* ============================================================
-   1. PROGRESS BAR
-============================================================ */
 #loader{position:fixed;top:10px;left:1rem;right:1rem;height:3px;z-index:10000;pointer-events:none}
 #loader .bar{
   height:100%;background:var(--accent);
@@ -88,9 +73,6 @@ body::before{
   transform:scaleX(0);transform-origin:0 50%;opacity:0;
 }
 
-/* ============================================================
-   2. LAYOUT SHELL (page slides over the sticky footer)
-============================================================ */
 .container{padding:0 1rem;margin:0 auto}
 .layout{
   position:relative;z-index:2;
@@ -100,9 +82,6 @@ body::before{
   background:linear-gradient(180deg,#000 0,rgba(0,0,0,.5) 50vh,transparent 100vh) var(--paper);
 }
 
-/* ============================================================
-   3. HEADER (always visible; glass pills, bottom bar on mobile)
-============================================================ */
 .site-header{position:sticky;top:0;z-index:30;padding-top:10px;margin-bottom:.5rem}
 .site-header .wrap{
   border-top:1px solid var(--ink);
@@ -120,7 +99,6 @@ body.scrolled .logo{opacity:1}
 body[data-page="project"] .back{display:inline-flex}
 
 .menu{display:flex;gap:20px}
-/* dark glass pane: subtle tint, thin border, soft blur, minimal shadow */
 .menu a{
   display:flex;align-items:center;justify-content:center;
   height:34px;padding:0 2em;
@@ -147,13 +125,9 @@ body[data-page="project"] .back{display:inline-flex}
   }
   .menu li{flex:1}
   .menu a{height:54px}
-  /* fade only, no movement; only at the footer */
   body.nav-hidden .menu{opacity:0;pointer-events:none}
 }
 
-/* ============================================================
-   4. PAGE INTRO
-============================================================ */
 .page-intro{margin-bottom:2rem}
 @media (min-width:768px){.page-intro{margin-top:-50px}}
 .page-title{
@@ -175,11 +149,8 @@ body[data-page="project"] .back{display:inline-flex}
 .page-text p+p{margin-top:.8em}
 .page-text a,.inline-link{border-bottom:1px solid var(--accent);transition:color .25s ease}
 .page-text a:hover,.inline-link:hover{color:var(--accent)}
-/* bold = highlighter mark, same weight as body */
 .page-text strong,.mark{font-weight:600;background:var(--mark);padding:0 2px}
 
-/* Wide variant: title left, text right (Info + project pages).
-   Natural casing so "Bandung" keeps its capital B. */
 .page-intro.wide{display:grid;grid-template-columns:1fr;column-gap:1rem;margin-top:0}
 .page-intro.wide .page-title{
   display:block;min-width:0;
@@ -194,13 +165,9 @@ body[data-page="project"] .back{display:inline-flex}
   .page-intro.wide .page-title{font-size:clamp(44px,7.5vw,130px);padding-right:1rem}
   .page-intro.wide .page-text{padding-top:min(3.5vw,48px)}
 }
-/* Info title: big but always one line, mobile included */
 .info-intro .page-title{white-space:nowrap;font-size:15.5vw}
 @media (min-width:768px){.info-intro .page-title{font-size:clamp(44px,7.5vw,130px)}}
 
-/* ============================================================
-   5. LIST HEADING (transparent, blends into the page)
-============================================================ */
 .list-heading{
   display:flex;align-items:center;justify-content:space-between;
   line-height:1.2;padding-bottom:20px;
@@ -213,15 +180,10 @@ body[data-page="project"] .back{display:inline-flex}
 .list-heading+*{margin-top:1rem}
 .list-heading .lh-left{display:flex;align-items:center;gap:.5ch}
 .list-heading h2,.list-heading .sep,.list-heading .lh-text{color:var(--ink-light);font-size:14px}
-/* "See all" link: full white */
 .list-heading .lh-link{color:var(--ink);font-size:14px;transition:color .25s ease}
 .list-heading .lh-link:hover{color:var(--accent)}
 @media (max-width:767px){.list-heading .lh-text{display:none}}
 
-/* ============================================================
-   6. WORKS GRID (12 cols: small=5 big=7 base=6 full=12)
-   Cover ratio: small/big/base = 1:1, full = 16:9
-============================================================ */
 .works{margin-bottom:2rem}
 .grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:1rem;row-gap:2rem}
 .card{grid-column:span 12;line-height:1.25}
@@ -259,14 +221,6 @@ body[data-page="project"] .back{display:inline-flex}
   .card.full .card-text{grid-column:11/13}
 }
 
-/* ============================================================
-   7. INFO PAGE (CV rows)
-   Mobile: workplace + period share the first line, period
-   right-aligned. Location sits under the workplace, role and
-   description below. The period column sizes to its content,
-   so it never wraps or overlaps, even on narrow screens.
-   Desktop: workplace / details / period in three columns.
-============================================================ */
 .info-section{margin-bottom:2rem}
 .rows .row{
   display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:1rem;
@@ -286,7 +240,6 @@ body[data-page="project"] .back{display:inline-flex}
 }
 .ext-arrow{color:var(--accent);margin-left:.4em}
 
-/* publications */
 .pub{
   display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:1rem;
   padding:.7rem 0;border-bottom:1px solid var(--line);
@@ -302,11 +255,6 @@ body[data-page="project"] .back{display:inline-flex}
   .pub-side{grid-column:9/13;margin-top:0}
 }
 
-/* ============================================================
-   8. PROJECT DETAIL PAGE (uniform for every project)
-   image1 = hero 16:9, image2 + image3 = pair 1:1
-   Role row and live link render only when the data is filled.
-============================================================ */
 .lead{font-size:16px;margin-bottom:.8em}
 .meta{margin-top:1.2em;border-top:1px solid var(--line)}
 .meta .m-row{display:flex;gap:1rem;padding:.35rem 0;border-bottom:1px solid var(--line)}
@@ -330,9 +278,6 @@ body[data-page="project"] .back{display:inline-flex}
 .next-project .np-arrow{color:var(--accent);transition:transform .35s var(--ease-out);display:inline-block}
 .next-project:hover .np-arrow{transform:translateX(.25em)}
 
-/* ============================================================
-   9. FOOTER (sticky reveal, pure black, no social links)
-============================================================ */
 .site-footer{
   position:sticky;bottom:0;z-index:1;
   background:#000;color:#fff;
@@ -350,9 +295,6 @@ body[data-page="project"] .back{display:inline-flex}
 .f-bottom{display:flex;align-items:center;justify-content:flex-end}
 .f-year{opacity:.2}
 
-/* ============================================================
-   10. MOTION
-============================================================ */
 #app{transition:opacity .24s ease,transform .24s ease}
 #app.leaving{opacity:0;transform:translateY(-8px)}
 #app.entering{opacity:0;transform:translateY(12px);transition:none}
@@ -372,31 +314,28 @@ noscript .ns{padding:2rem 1rem;font:600 14px/1.45 sans-serif;color:#fff}
 <div id="loader" aria-hidden="true"><div class="bar"></div></div>
 
 <div class="layout">
-  <!-- ================= HEADER ================= -->
   <header class="site-header">
     <div class="container">
       <div class="wrap">
         <div class="head-left">
-          <p class="logo"><a href="#/" data-nav="home">velrvn</a></p>
-          <a class="back" href="#/work">Work</a>
+          <p class="logo"><a href="/" data-nav="home">velrvn</a></p>
+          <a class="back" href="/work">Work</a>
         </div>
         <ul class="menu" id="menu">
-          <li data-nav="work"><a href="#/work">Work</a></li>
-          <li data-nav="info"><a href="#/info">Info</a></li>
+          <li data-nav="work"><a href="/work">Work</a></li>
+          <li data-nav="info"><a href="/info">Info</a></li>
         </ul>
       </div>
     </div>
   </header>
 
-  <!-- ================= PAGES RENDER HERE ================= -->
   <main id="app" class="container"></main>
 </div>
 
-<!-- ================= FOOTER (sticky reveal) ================= -->
 <footer class="site-footer" id="footer">
   <div class="container">
     <ul class="f-contacts">
-      <li>Let’s connect</li>
+      <li>Let's connect</li>
       <li><a id="email-link" href="mailto:ravindramarvel@gmail.com">Email me</a></li>
     </ul>
     <div class="f-bottom">
@@ -408,12 +347,9 @@ noscript .ns{padding:2rem 1rem;font:600 14px/1.45 sans-serif;color:#fff}
 <noscript><div class="ns">This portfolio needs JavaScript to navigate. Email me instead: ravindramarvel@gmail.com</div></noscript>
 
 <script>
-/* ############################################################
-   DATA. EDIT EVERYTHING HERE, NOTHING ELSE NEEDS TO CHANGE.
-############################################################ */
-
-const IMG_EXT = ".png";   // image format inside every project folder
-const HOME_COUNT = 2;     // how many newest projects show on the home page
+const IMG_EXT = ".png";
+const HOME_COUNT = 2;
+const CACHE_BUSTER = "?v=" + Date.now();
 
 const CONFIG = {
   name: "Marvel Ravindra",
@@ -422,44 +358,6 @@ const CONFIG = {
   email: "ravindramarvel@gmail.com"
 };
 
-/* ============================================================
-   WORKS DATA (feeds the HOME grid + WORK page + DETAIL pages)
-
-   ORDER: NEWEST FIRST. The top entry is the most recent.
-   Home shows the first HOME_COUNT entries. Work page shows all.
-
-   HIDE / SHOW on the detail page:
-     role: ""   -> hides the Role row
-     live: ""   -> hides the "Visit live site" link
-   Fill them in to show, leave empty to hide.
-
-   IMAGES: each project needs a folder (the "folder" value)
-   next to index.html containing exactly:
-     cover.png   card thumbnail
-                 size small/big/base -> 1:1  (1600x1600)
-                 size full           -> 16:9 (1600x900)
-     image1.png  detail hero         -> 16:9 (1600x900)
-     image2.png  detail pair left    -> 1:1  (1600x1600)
-     image3.png  detail pair right   -> 1:1  (1600x1600)
-
-   TO ADD A PROJECT: copy this block to the TOP of the array:
-
-   {
-     slug: "new-project",          // url: #/work/new-project
-     folder: "new-project",        // image folder name
-     title: "New Project",
-     year: "2026",
-     size: "small",                // small | big | full
-     category: "Brand landing page",
-     tagline: "One short line for the card.",
-     role: "Design & development", // "" hides the Role row
-     live: "https://example.com",  // "" hides the live site link
-     desc: [
-       "Detail paragraph one.",
-       "Detail paragraph two."
-     ]
-   },
-============================================================ */
 const WORKS = [
   {
     slug: "sudirman-badminton-club", folder: "sbc", title: "Sudirman Badminton Club", year: "2026", size: "small",
@@ -472,33 +370,33 @@ const WORKS = [
       "Alongside it, a custom tournament system handles registration, match scheduling, brackets and live scores. Events that used to run on spreadsheets and group chats now run from one link."
     ]
   },
-  { // Copy is placeholder, adjust to the actual brief.
-    slug: "liebefelds", folder: "liebefelds", title: "Liebefeld’s", year: "2026", size: "big",
+  {
+    slug: "liebefelds", folder: "liebefelds", title: "Liebefeld's", year: "2026", size: "big",
     category: "Brand landing page",
     tagline: "Indonesia's First Authentic Engadin",
     role: "Design & development",
-    live: "https://example.com", // placeholder. Real URL, or "" to hide.
+    live: "https://example.com",
     desc: [
-      "Liebefeld’s is a pastry brand who makes Engadiner Nusstorte, a legendary pastry from the Engadin valley of Switzerland.",
+      "Liebefeld's is a pastry brand who makes Engadiner Nusstorte, a legendary pastry from the Engadin valley of Switzerland.",
       "Designed a focused landing page that pairs editorial storytelling with clear product hierarchy, turning alpine tradition into an intuitive ordering experience."
     ]
   },
-  { // NEWEST. Proof of concept, no database yet.
+  {
     slug: "mesa", folder: "mesa", title: "mesa", year: "2026", size: "big",
     category: "POS system · Proof of concept",
     tagline: "A Restaurant Point Of Sale System",
     role: "Concept, design & development",
-    live: "mesa.velrvn.com",
+    live: "https://mesa.velrvn.com",
     desc: [
       "a take on a visual point of sales system — the layout, the orders, the kitchen and the payment, in one place."
     ]
   },
-  { // OLDEST
+  {
     slug: "healthylift", folder: "healthylift", title: "HealthyLift", year: "2026", size: "small",
     category: "Community management platform",
     tagline: "Badminton Sessions & Attendance App.",
     role: "",
-    live: "", // no public URL yet, link hidden. Add URL to show it.
+    live: "",
     desc: [
       "Local sports communities were tracking attendance, rotations and payments by hand. HealthyLift automates the daily session: who showed up, who plays next, how many shuttlecocks were used, and what everyone owes.",
       "A responsive web app that keeps every session fair and transparent, from the first check-in to the final split."
@@ -506,20 +404,17 @@ const WORKS = [
   }
 ];
 
-/* ============================================================
-   INFO DATA (the Info / CV page)
-============================================================ */
 const INFO = {
   title: "About me",
   paragraphs: [
-    `I’m Marvel Ravindra Dioputra, a frontend web developer from Bandung. I design and build websites and web systems, from the first idea to the day they go live.`,
+    `I'm Marvel Ravindra Dioputra, a frontend web developer from Bandung. I design and build websites and web systems, from the first idea to the day they go live.`,
     `My work experience spans e-commerce storefronts and healthcare platforms, building interfaces that real customers and patients rely on every day.`,
     `I care about <strong>first impressions</strong>: how a page looks, how it moves, and how people see the site the moment it loads.`
   ],
   cta: `Got any ideas?`,
   education: [
     {
-      degree: "Bachelor’s Degree",
+      degree: "Bachelor's Degree",
       field: "Computer Science",
       school: "Universitas Pendidikan Indonesia",
       location: "Bandung, Indonesia",
@@ -533,7 +428,7 @@ const INFO = {
       location: "South Jakarta, Indonesia",
       role: "Frontend Developer (Internship)",
       period: "Feb 2025 – Jul 2026",
-      desc: "Patients needed a simpler way to navigate healthcare on any device. I built responsive Angular components for Periksa.id’s web and mobile apps, connected them to backend APIs so patient and clinical data stays in sync in real time, and worked with cross-functional teams to keep everything fast and consistent across screens."
+      desc: "Patients needed a simpler way to navigate healthcare on any device. I built responsive Angular components for Periksa.id's web and mobile apps, connected them to backend APIs so patient and clinical data stays in sync in real time, and worked with cross-functional teams to keep everything fast and consistent across screens."
     },
     {
       company: "PT. Periksa Solusi Indonesia",
@@ -568,23 +463,19 @@ const INFO = {
   elsewhere: [
     ["Email", "ravindramarvel@gmail.com", "mailto:ravindramarvel@gmail.com"],
     ["LinkedIn", "/in/rdmrvl", "https://www.linkedin.com/in/rdmrvl/"],
-    ["Instagram", "@velrvn", "https://www.instagram.com/velrvn/"] // handle still a placeholder
+    ["Instagram", "@velrvn", "https://www.instagram.com/velrvn/"]
   ]
 };
 
-/* ============================================================
-   SHARED HELPERS
-============================================================ */
-// image paths are derived from the project's folder automatically
 const imgFor = (w) => ({
-  cover: `${w.folder}/cover${IMG_EXT}`,
-  hero:  `${w.folder}/image1${IMG_EXT}`,
-  shots: [`${w.folder}/image2${IMG_EXT}`, `${w.folder}/image3${IMG_EXT}`]
+  cover: `${w.folder}/cover${IMG_EXT}${CACHE_BUSTER}`,
+  hero:  `${w.folder}/image1${IMG_EXT}${CACHE_BUSTER}`,
+  shots: [`${w.folder}/image2${IMG_EXT}${CACHE_BUSTER}`, `${w.folder}/image3${IMG_EXT}${CACHE_BUSTER}`]
 });
 
 const cardHTML = (w) => `
   <article class="card ${w.size} reveal">
-    <a href="#/work/${w.slug}">
+    <a href="/work/${w.slug}">
       <span class="card-img"><img src="${imgFor(w).cover}" alt="${w.title}, ${w.category}" loading="lazy" decoding="async"/></span>
       <span class="card-wrap">
         <span class="card-heading"><span class="card-year">${w.year}</span><span>${w.title}</span></span>
@@ -610,31 +501,17 @@ const introHTML = (title, inner, wide = false, extraClass = "") => `
     <div class="page-text"><div class="inner reveal">${inner}</div></div>
   </div>`;
 
-/* ============================================================
-   ★★★ HOME SECTION ★★★
-   Shows the intro + the HOME_COUNT newest projects.
-============================================================ */
 const homeHTML = () => `
   ${introHTML(CONFIG.name, `<p>${CONFIG.intro}</p>`)}
   <section class="works">
-    ${listHeadingHTML("Works", {href:"#/work", label:"See all →"}, "Recent works.")}
+    ${listHeadingHTML("Works", {href:"/work", label:"See all →"}, "Recent works.")}
     ${gridHTML(WORKS.slice(0, HOME_COUNT))}
   </section>`;
 
-/* ============================================================
-   ★★★ WORK SECTION (list page: every project) ★★★
-============================================================ */
 const workHTML = () => `
-  ${introHTML("works", `<p>Some works that I’ve designed and developed.</p>`)}
+  ${introHTML("works", `<p>Some works that I've designed and developed.</p>`)}
   <section class="works">${gridHTML(WORKS)}</section>`;
 
-/* ============================================================
-   ★★★ WORK DETAIL SECTION (one project page) ★★★
-   Uniform layout for every project:
-   intro + meta, hero (image1), pair (image2 + image3), next link.
-   Role row: renders only when w.role has text.
-   Live link: renders only when w.live has a URL.
-============================================================ */
 const projectHTML = (w) => {
   const next = WORKS[(WORKS.indexOf(w) + 1) % WORKS.length];
   const im = imgFor(w);
@@ -656,15 +533,12 @@ const projectHTML = (w) => {
   <div class="figure-row">
     ${im.shots.map(s => `<figure class="figure sq reveal"><img src="${s}" alt="${w.title}, detail" loading="lazy" decoding="async"/></figure>`).join("")}
   </div>
-  <a class="next-project reveal" href="#/work/${next.slug}">
+  <a class="next-project reveal" href="/work/${next.slug}">
     <span class="np-label">Next project</span>
     <span class="np-title">${next.title}<span class="np-arrow">→</span></span>
   </a>`;
 };
 
-/* ============================================================
-   ★★★ INFO SECTION (the CV page) ★★★
-============================================================ */
 const infoHTML = () => `
   ${introHTML(INFO.title,
     INFO.paragraphs.map(p => `<p>${p}</p>`).join("") +
@@ -724,36 +598,31 @@ const infoHTML = () => `
   </section>`;
 
 const notFoundHTML = () => `
-  ${introHTML("lost?", `<p>This page doesn’t exist. <a class="inline-link" href="#/">Go home</a> or <a class="inline-link" href="#/work">see the work</a>.</p>`)}`;
+  ${introHTML("lost?", `<p>This page doesn't exist. <a class="inline-link" href="/">Go home</a> or <a class="inline-link" href="/work">see the work</a>.</p>`)}`;
 
-/* ============================================================
-   ROUTER + TRANSITIONS (title tag stays "Marvel Ravindra")
-============================================================ */
 const RM = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 const app = document.getElementById("app");
 const footer = document.getElementById("footer");
 const barEl = document.querySelector("#loader .bar");
-let currentHash = null, navToken = 0;
+let currentPath = null, navToken = 0;
 
 const wait = (ms) => new Promise(r => setTimeout(r, ms));
 
-function resolve(hash){
-  const path = (hash || "#/").replace(/^#/, "");
-  if (path === "/" || path === "") return { page:"home", html:homeHTML(), images:WORKS.slice(0,HOME_COUNT).map(w=>imgFor(w).cover) };
-  if (path === "/work") return { page:"work", html:workHTML(), images:WORKS.slice(0,2).map(w=>imgFor(w).cover) };
-  if (path === "/info") return { page:"info", html:infoHTML(), images:[] };
+function resolve(path) {
+  if (path === "/" || path === "") return { page: "home", html: homeHTML(), images: WORKS.slice(0, HOME_COUNT).map(w => imgFor(w).cover) };
+  if (path === "/work") return { page: "work", html: workHTML(), images: WORKS.slice(0, 2).map(w => imgFor(w).cover) };
+  if (path === "/info") return { page: "info", html: infoHTML(), images: [] };
   const m = path.match(/^\/work\/([\w-]+)$/);
-  if (m){
+  if (m) {
     const w = WORKS.find(x => x.slug === m[1]);
-    if (w) return { page:"project", html:projectHTML(w), images:[imgFor(w).hero] };
+    if (w) return { page: "project", html: projectHTML(w), images: [imgFor(w).hero] };
   }
-  return { page:"404", html:notFoundHTML(), images:[] };
+  return { page: "404", html: notFoundHTML(), images: [] };
 }
 
-/* --- top progress bar --- */
 const bar = {
-  t:null,
-  start(){
+  t: null,
+  start() {
     clearTimeout(this.t);
     barEl.style.transition = "none";
     barEl.style.transform = "scaleX(.06)";
@@ -762,7 +631,7 @@ const bar = {
     barEl.style.transition = RM ? "none" : "transform 9s cubic-bezier(.05,.7,.1,1)";
     barEl.style.transform = "scaleX(.82)";
   },
-  done(){
+  done() {
     barEl.style.transition = RM ? "none" : "transform .22s ease-out";
     barEl.style.transform = "scaleX(1)";
     this.t = setTimeout(() => {
@@ -772,8 +641,7 @@ const bar = {
   }
 };
 
-/* --- wait for key images before fading the new page in --- */
-function preload(urls, cap = 1000){
+function preload(urls, cap = 1000) {
   if (!urls.length || RM) return Promise.resolve();
   const loads = Promise.all(urls.map(u => new Promise(res => {
     const im = new Image(); im.onload = im.onerror = res; im.src = u;
@@ -781,49 +649,52 @@ function preload(urls, cap = 1000){
   return Promise.race([loads, wait(cap)]);
 }
 
-/* --- image fade-in; missing files stay as dark placeholder blocks --- */
-function bindImages(scope){
+function bindImages(scope) {
   scope.querySelectorAll("img").forEach(img => {
-    if (img.complete && img.naturalWidth) img.classList.add("loaded");
-    else {
-      img.addEventListener("load", () => img.classList.add("loaded"), { once:true });
-      img.addEventListener("error", () => { img.style.display = "none"; }, { once:true });
+    if (img.complete && img.naturalWidth) {
+      img.classList.add("loaded");
+    } else {
+      img.addEventListener("load", () => img.classList.add("loaded"), { once: true });
+      img.addEventListener("error", () => {
+        console.warn("Image failed to load:", img.src);
+        img.style.display = "none";
+      }, { once: true });
     }
   });
 }
 
 let io = null;
-function setupReveals(scope){
+function setupReveals(scope) {
   if (io) io.disconnect();
   const els = [...scope.querySelectorAll(".reveal")];
   els.forEach((el, i) => el.style.setProperty("--d", `${(i % 5) * 60}ms`));
-  if (RM){ els.forEach(el => el.classList.add("in")); return; }
+  if (RM) { els.forEach(el => el.classList.add("in")); return; }
   io = new IntersectionObserver(entries => {
-    entries.forEach(e => { if (e.isIntersecting){ e.target.classList.add("in"); io.unobserve(e.target); } });
-  }, { threshold:.05, rootMargin:"0px 0px -6% 0px" });
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } });
+  }, { threshold: .05, rootMargin: "0px 0px -6% 0px" });
   els.forEach(el => io.observe(el));
 }
 
-function updateNav(page){
+function updateNav(page) {
   document.querySelectorAll(".menu li").forEach(li => {
     const active = li.dataset.nav === page || (page === "project" && li.dataset.nav === "work");
     li.classList.toggle("current", active);
     const a = li.querySelector("a");
-    active ? a.setAttribute("aria-current","page") : a.removeAttribute("aria-current");
+    active ? a.setAttribute("aria-current", "page") : a.removeAttribute("aria-current");
   });
 }
 
-async function go(hash, first = false){
+async function go(path, first = false) {
   const token = ++navToken;
-  const target = resolve(hash);
-  currentHash = hash;
+  const target = resolve(path);
+  currentPath = path;
   bar.start();
 
-  if (!first){
+  if (!first) {
     app.classList.add("leaving");
     await wait(RM ? 0 : 240);
     await preload(target.images);
-    if (token !== navToken) return; // a newer navigation took over
+    if (token !== navToken) return;
   }
 
   document.body.dataset.page = target.page;
@@ -833,7 +704,6 @@ async function go(hash, first = false){
   bindImages(app);
   setupReveals(app);
 
-  // reset nav state on every page change
   navHidden = false;
   document.body.classList.remove("nav-hidden", "scrolled");
 
@@ -843,17 +713,24 @@ async function go(hash, first = false){
   bar.done();
 }
 
-window.addEventListener("hashchange", () => {
-  if (location.hash === currentHash) return;
-  go(location.hash || "#/");
+document.addEventListener("click", (e) => {
+  const link = e.target.closest("a");
+  if (!link) return;
+  
+  const href = link.getAttribute("href");
+  if (!href) return;
+  
+  if (href.startsWith("/") && !href.startsWith("//")) {
+    e.preventDefault();
+    history.pushState(null, "", href);
+    go(href);
+  }
 });
 
-/* ============================================================
-   SCROLL: logo reveal + mobile pill fade at the footer.
-   The top header never hides. Only the mobile bottom pills
-   fade once the footer starts revealing, with a hysteresis
-   band so they never flicker at the boundary.
-============================================================ */
+window.addEventListener("popstate", () => {
+  go(window.location.pathname);
+});
+
 let navHidden = false, ticking = false;
 window.addEventListener("scroll", () => {
   if (ticking) return;
@@ -868,18 +745,17 @@ window.addEventListener("scroll", () => {
     document.body.classList.toggle("nav-hidden", navHidden);
     ticking = false;
   });
-}, { passive:true });
+}, { passive: true });
 
-/* ============================================================
-   BOOT
-============================================================ */
 document.querySelector(".logo a").textContent = CONFIG.alias;
 document.getElementById("email-link").href = "mailto:" + CONFIG.email;
-(function boot(){
-  document.body.dataset.page = resolve(location.hash || "#/").page;
+
+(function boot() {
+  const path = window.location.pathname;
+  document.body.dataset.page = resolve(path).page;
   bar.start();
   const fontsReady = ("fonts" in document) ? document.fonts.ready : Promise.resolve();
-  Promise.race([fontsReady, wait(700)]).then(() => go(location.hash || "#/", true));
+  Promise.race([fontsReady, wait(700)]).then(() => go(path, true));
 })();
 </script>
 </body>
