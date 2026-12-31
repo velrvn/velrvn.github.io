@@ -753,11 +753,20 @@ document.querySelector(".logo a").textContent = CONFIG.alias;
 document.getElementById("email-link").href = "mailto:" + CONFIG.email;
 
 (function boot() {
+  // Read the current URL path
   const path = window.location.pathname;
+  
+  // Set the page type based on the path
   document.body.dataset.page = resolve(path).page;
+  
+  // Start the loading bar
   bar.start();
+  
+  // Wait for fonts to load, then render the page
   const fontsReady = ("fonts" in document) ? document.fonts.ready : Promise.resolve();
-  Promise.race([fontsReady, wait(700)]).then(() => go(path, true));
+  Promise.race([fontsReady, wait(700)]).then(() => {
+    go(path, true);
+  });
 })();
 </script>
 </body>
