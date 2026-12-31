@@ -611,10 +611,14 @@ let currentPath = null, navToken = 0;
 const wait = (ms) => new Promise(r => setTimeout(r, ms));
 
 function resolve(path) {
-  if (path === "/" || path === "") return { page: "home", html: homeHTML(), images: WORKS.slice(0, HOME_COUNT).map(w => imgFor(w).cover) };
-  if (path === "/work") return { page: "work", html: workHTML(), images: WORKS.slice(0, 2).map(w => imgFor(w).cover) };
-  if (path === "/info") return { page: "info", html: infoHTML(), images: [] };
-  const m = path.match(/^\/work\/([\w-]+)$/);
+  // Clean up path - remove trailing slash, handle root
+  const cleanPath = path === "/" || path === "" ? "/" : path.replace(/\/$/, "");
+  
+  if (cleanPath === "/") return { page: "home", html: homeHTML(), images: WORKS.slice(0, HOME_COUNT).map(w => imgFor(w).cover) };
+  if (cleanPath === "/work") return { page: "work", html: workHTML(), images: WORKS.slice(0, 2).map(w => imgFor(w).cover) };
+  if (cleanPath === "/info") return { page: "info", html: infoHTML(), images: [] };
+  
+  const m = cleanPath.match(/^\/work\/([\w-]+)$/);
   if (m) {
     const w = WORKS.find(x => x.slug === m[1]);
     if (w) return { page: "project", html: projectHTML(w), images: [imgFor(w).hero] };
@@ -713,8 +717,14 @@ async function go(path, first = false) {
   app.classList.add("entering");
   requestAnimationFrame(() => requestAnimationFrame(() => app.classList.remove("entering")));
   bar.done();
+  
+  // Update browser URL without reload
+  if (!first) {
+    history.pushState({ path }, "", path);
+  }
 }
 
+// Handle link clicks for SPA navigation
 document.addEventListener("click", (e) => {
   const link = e.target.closest("a");
   if (!link) return;
@@ -722,15 +732,17 @@ document.addEventListener("click", (e) => {
   const href = link.getAttribute("href");
   if (!href) return;
   
-  if (href.startsWith("/") && !href.startsWith("//")) {
+  // Only handle internal links starting with /
+  if (href.startsWith("/") && !href.startsWith("//") && !href.startsWith("/#")) {
     e.preventDefault();
-    history.pushState(null, "", href);
     go(href);
   }
 });
 
-window.addEventListener("popstate", () => {
-  go(window.location.pathname);
+// Handle browser back/forward
+window.addEventListener("popstate", (e) => {
+  const path = e.state?.path || window.location.pathname;
+  go(path);
 });
 
 let navHidden = false, ticking = false;
@@ -753,19 +765,20 @@ document.querySelector(".logo a").textContent = CONFIG.alias;
 document.getElementById("email-link").href = "mailto:" + CONFIG.email;
 
 (function boot() {
-  // Read the current URL path
-  const path = window.location.pathname;
+  // Get current path from URL
+  const path = window.location.pathname || "/";
   
-  // Set the page type based on the path
+  // Set initial page state
   document.body.dataset.page = resolve(path).page;
-  
-  // Start the loading bar
   bar.start();
   
-  // Wait for fonts to load, then render the page
+  // Wait for fonts, then render
   const fontsReady = ("fonts" in document) ? document.fonts.ready : Promise.resolve();
   Promise.race([fontsReady, wait(700)]).then(() => {
     go(path, true);
+    
+    // Set initial history state
+    history.replaceState({ path }, "", path);
   });
 })();
 </script>
