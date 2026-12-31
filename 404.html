@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<!-- root base: fonts + links resolve correctly no matter which bad URL triggered this page -->
+<base href="/"/>
+<title>Marvel Ravindra</title>
+<meta name="robots" content="noindex"/>
+<meta name="theme-color" content="#000000"/>
+<link rel="icon" href="data:,"/>
+<script>
+/* Optional: rescue pretty URLs. If someone types /work, /info or
+   /work/mesa without the #, send them to the real route instead
+   of showing 404. Delete this block if you don't want it. */
+(function(){
+  var p = location.pathname.replace(/\/+$/, "");
+  if (p === "/info" || /^\/work(\/[\w-]+)?$/.test(p)) location.replace("/#" + p);
+})();
+</script>
+<style>
+/* ============================================================
+   FONTS (same files as index.html)
+============================================================ */
+@font-face{
+  font-family:'SF Pro Display';
+  src:url('fonts/SFPRODISPLAYMEDIUM.OTF') format('opentype');
+  font-weight:400 500;font-style:normal;font-display:swap;
+}
+@font-face{
+  font-family:'SF Pro Display';
+  src:url('fonts/SFPRODISPLAYBOLD.OTF') format('opentype');
+  font-weight:600 900;font-style:normal;font-display:swap;
+}
+
+/* ============================================================
+   RESET + TOKENS (dark everywhere)
+============================================================ */
+*,*::before,*::after{margin:0;padding:0;border:0;box-sizing:border-box}
+article,aside,details,figcaption,figure,footer,header,main,menu,nav,section{display:block}
+ol,ul{list-style:none}
+a{text-decoration:none;color:inherit}
+img{display:block}
+:focus{outline:none}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+
+:root{
+  --ink:#fff;
+  --paper:#151515;
+  --ink-light:#7d7d7d;
+  --accent:#ff6b00;
+  --line:rgba(255,255,255,.16);
+  --mark:rgba(255,255,255,.08);
+  --font:'SF Pro Display',-apple-system,'Helvetica Neue',Arial,sans-serif;
+  --ease-out:cubic-bezier(.22,1,.36,1);
+}
+
+html{
+  font-size:20px;
+  background:#000;
+  -webkit-font-smoothing:antialiased;
+  -moz-osx-font-smoothing:grayscale;
+}
+@media (min-width:768px){html{font-size:30px}}
+@media (min-width:1280px){html{font-size:32px}}
+
+body{
+  position:relative;
+  isolation:isolate;
+  width:100%;
+  font:600 14px/1.45 var(--font);
+  color:var(--ink);
+  background:transparent;
+}
+body::before{
+  content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
+  background:linear-gradient(180deg,#000 0,rgba(0,0,0,.5) 50vh,transparent 100vh);
+}
+::selection{background:var(--accent);color:#fff}
+
+/* ============================================================
+   LAYOUT SHELL
+============================================================ */
+.container{padding:0 1rem;margin:0 auto}
+.layout{
+  position:relative;z-index:2;
+  min-height:100vh;min-height:100svh;
+  padding-bottom:2rem;
+  color:var(--ink);
+  background:linear-gradient(180deg,#000 0,rgba(0,0,0,.5) 50vh,transparent 100vh) var(--paper);
+}
+
+/* ============================================================
+   HEADER (same as index.html; logo always visible here)
+============================================================ */
+.site-header{position:sticky;top:0;z-index:30;padding-top:10px;margin-bottom:.5rem}
+.site-header .wrap{
+  border-top:1px solid var(--ink);
+  padding-top:16px;
+  display:flex;align-items:center;justify-content:space-between;
+}
+.logo{font-size:18px;font-weight:600;line-height:1.2;letter-spacing:-.02em}
+@media (min-width:768px){.logo{font-size:19px}}
+
+.menu{display:flex;gap:20px}
+.menu a{
+  display:flex;align-items:center;justify-content:center;
+  height:34px;padding:0 2em;
+  background:rgba(255,255,255,.06);
+  border:1px solid rgba(255,255,255,.12);
+  box-shadow:0 1px 8px -4px rgba(0,0,0,.6);
+  -webkit-backdrop-filter:blur(14px) saturate(140%);backdrop-filter:blur(14px) saturate(140%);
+  border-radius:37px;color:#fff;
+  transition:background .3s ease,border-color .3s ease,color .3s ease;
+}
+.menu a:hover{background:rgba(255,255,255,.12);border-color:rgba(255,255,255,.2)}
+@media (max-width:767px){
+  .site-header .wrap{justify-content:center;padding-top:6px}
+  .menu{
+    position:fixed;bottom:0;left:0;width:100%;
+    padding:1rem;gap:12px;z-index:40;
+    transition:opacity .3s ease;
+  }
+  .menu li{flex:1}
+  .menu a{height:54px}
+  /* fade only, at the footer */
+  body.nav-hidden .menu{opacity:0;pointer-events:none}
+}
+
+/* ============================================================
+   PAGE INTRO (same centered hero as index.html)
+============================================================ */
+.page-intro{margin-bottom:2rem}
+@media (min-width:768px){.page-intro{margin-top:-50px}}
+.page-title{
+  font-size:18.5vw;font-weight:600;
+  display:flex;align-items:center;justify-content:center;text-align:center;
+  letter-spacing:-.05em;line-height:.85;
+  margin-bottom:2rem;
+  text-transform:lowercase;text-wrap:balance;
+}
+@media (min-width:768px){.page-title{font-size:13vw;white-space:nowrap}}
+.page-text{
+  display:grid;grid-template-columns:repeat(12,minmax(0,1fr));
+  column-gap:1rem;text-align:center;min-height:180px;
+}
+.page-text .inner{grid-column:span 12;align-self:center}
+@media (min-width:768px){.page-text .inner{grid-column:2/12}}
+@media (min-width:1024px){.page-text .inner{grid-column:3/11}}
+@media (min-width:1280px){.page-text .inner{grid-column:4/10}}
+.page-text p+p{margin-top:.8em}
+.page-text a{border-bottom:1px solid var(--accent);transition:color .25s ease}
+.page-text a:hover{color:var(--accent)}
+
+/* ============================================================
+   FOOTER (same sticky reveal as index.html)
+============================================================ */
+.site-footer{
+  position:sticky;bottom:0;z-index:1;
+  background:#000;color:#fff;
+  border-top:1px solid rgba(255,255,255,.08);
+  padding:1rem 0;
+}
+.f-contacts{font-size:18.5vw;font-weight:600;line-height:.8;letter-spacing:-.05em;margin-bottom:6rem}
+@media (min-width:768px){.f-contacts{font-size:13vw}}
+.f-contacts li{margin-top:.2em}
+.f-contacts li:first-child{margin-top:0}
+.f-contacts a{transition:color .3s ease}
+.f-contacts a:hover{color:var(--accent)}
+.f-contacts a::after{content:"↗";font-size:24px;color:var(--accent);letter-spacing:0;margin-left:.06em}
+@media (min-width:768px){.f-contacts a::after{font-size:34px}}
+.f-bottom{display:flex;align-items:center;justify-content:flex-end}
+.f-year{opacity:.2}
+
+/* ============================================================
+   MOTION (entrance reveal only, no router here)
+============================================================ */
+.reveal{opacity:0;transform:translateY(18px);
+  transition:opacity .7s ease var(--d,0ms),transform .7s var(--ease-out) var(--d,0ms)}
+.reveal.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{transition:none!important;animation:none!important}
+  .reveal{opacity:1;transform:none}
+}
+</style>
+<!-- content stays visible even if JavaScript is disabled -->
+<noscript><style>.reveal{opacity:1;transform:none}</style></noscript>
+</head>
+<body data-page="404">
+
+<div class="layout">
+  <!-- ================= HEADER ================= -->
+  <header class="site-header">
+    <div class="container">
+      <div class="wrap">
+        <p class="logo"><a href="#/">velrvn</a></p>
+        <ul class="menu" id="menu">
+          <li><a href="#/work">Work</a></li>
+          <li><a href="#/info">Info</a></li>
+        </ul>
+      </div>
+    </div>
+  </header>
+
+  <!-- ================= 404 CONTENT ================= -->
+  <main class="container">
+    <div class="page-intro">
+      <h1 class="page-title reveal">lost?</h1>
+      <div class="page-text"><div class="inner reveal">
+        <p>This page doesn’t exist. <a href="#/">Go home</a> or <a href="#/work">see the work</a>.</p>
+      </div></div>
+    </div>
+  </main>
+</div>
+
+<!-- ================= FOOTER (sticky reveal) ================= -->
+<footer class="site-footer" id="footer">
+  <div class="container">
+    <ul class="f-contacts">
+      <li>Let’s connect</li>
+      <li><a href="mailto:ravindramarvel@gmail.com">Email me</a></li>
+    </ul>
+    <div class="f-bottom">
+      <p class="f-year">© 2027</p>
+    </div>
+  </div>
+</footer>
+
+<script>
+/* entrance reveal, same feel as the main site */
+const RM = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+const els = [...document.querySelectorAll(".reveal")];
+els.forEach((el, i) => el.style.setProperty("--d", `${i * 70}ms`));
+if (RM){
+  els.forEach(el => el.classList.add("in"));
+} else {
+  const fontsReady = ("fonts" in document) ? document.fonts.ready : Promise.resolve();
+  Promise.race([fontsReady, new Promise(r => setTimeout(r, 700))]).then(() => {
+    requestAnimationFrame(() => requestAnimationFrame(() => {
+      els.forEach(el => el.classList.add("in"));
+    }));
+  });
+}
+
+/* mobile pills fade at the footer, same hysteresis as index.html */
+let navHidden = false, ticking = false;
+const footer = document.getElementById("footer");
+window.addEventListener("scroll", () => {
+  if (ticking) return;
+  ticking = true;
+  requestAnimationFrame(() => {
+    const edge = window.innerHeight + window.scrollY;
+    const footerTop = document.documentElement.scrollHeight - footer.offsetHeight;
+    if (!navHidden && edge > footerTop + 60) navHidden = true;
+    else if (navHidden && edge < footerTop + 20) navHidden = false;
+    document.body.classList.toggle("nav-hidden", navHidden);
+    ticking = false;
+  });
+}, { passive:true });
+</script>
+</body>
+</html>

@@ -1,0 +1,886 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>Marvel Ravindra</title>
+<meta name="description" content="Marvel Ravindra (velrvn). I design and create websites for brands, businesses and communities. Made to look clean, feel smooth, and let the story come first."/>
+<meta name="theme-color" content="#000000"/>
+<meta property="og:title" content="Marvel Ravindra"/>
+<meta property="og:description" content="I design and create websites for brands, businesses and communities."/>
+<meta property="og:type" content="website"/>
+<!-- blank favicon: no icon in the browser tab -->
+<link rel="icon" href="data:,"/>
+<style>
+/* ============================================================
+   FONTS (local, from the fonts/ folder next to index.html)
+   Only two files are loaded: MEDIUM + BOLD.
+   Note: the folder has SEMIBOLDITALIC but no upright SEMIBOLD,
+   so BOLD carries the 600 weight look. If you later add
+   SFPRODISPLAYSEMIBOLD.OTF, swap the src in the second face.
+============================================================ */
+@font-face{
+  font-family:'SF Pro Display';
+  src:url('fonts/SFPRODISPLAYMEDIUM.OTF') format('opentype');
+  font-weight:400 500;font-style:normal;font-display:swap;
+}
+@font-face{
+  font-family:'SF Pro Display';
+  src:url('fonts/SFPRODISPLAYBOLD.OTF') format('opentype');
+  font-weight:600 900;font-style:normal;font-display:swap;
+}
+
+/* ============================================================
+   0. RESET + TOKENS (dark everywhere)
+============================================================ */
+*,*::before,*::after{margin:0;padding:0;border:0;box-sizing:border-box}
+article,aside,details,figcaption,figure,footer,header,main,menu,nav,section{display:block}
+ol,ul{list-style:none}
+em{font-style:italic}
+a{text-decoration:none;color:inherit}
+button{font:inherit;color:inherit;background:none;cursor:pointer}
+img{display:block}
+:focus{outline:none}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+
+:root{
+  --ink:#fff;
+  --paper:#151515;
+  --ink-light:#7d7d7d;
+  --accent:#ff6b00;
+  --line:rgba(255,255,255,.16);
+  --mark:rgba(255,255,255,.08);
+  --font:'SF Pro Display',-apple-system,'Helvetica Neue',Arial,sans-serif;
+  --ease-out:cubic-bezier(.22,1,.36,1);
+}
+
+html{
+  font-size:20px;
+  background:#000;
+  -webkit-font-smoothing:antialiased;
+  -moz-osx-font-smoothing:grayscale;
+}
+@media (min-width:768px){html{font-size:30px}}
+@media (min-width:1280px){html{font-size:32px}}
+
+/* Base weight is 600 everywhere. Hierarchy comes from color. */
+body{
+  position:relative;
+  isolation:isolate;
+  width:100%;
+  font:600 14px/1.45 var(--font);
+  color:var(--ink);
+  background:transparent;
+}
+body::before{
+  content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
+  background:linear-gradient(180deg,#000 0,rgba(0,0,0,.5) 50vh,transparent 100vh);
+}
+::selection{background:var(--accent);color:#fff}
+
+/* ============================================================
+   1. PROGRESS BAR
+============================================================ */
+#loader{position:fixed;top:10px;left:1rem;right:1rem;height:3px;z-index:10000;pointer-events:none}
+#loader .bar{
+  height:100%;background:var(--accent);
+  box-shadow:0 0 10px rgba(255,107,0,.7);
+  transform:scaleX(0);transform-origin:0 50%;opacity:0;
+}
+
+/* ============================================================
+   2. LAYOUT SHELL (page slides over the sticky footer)
+============================================================ */
+.container{padding:0 1rem;margin:0 auto}
+.layout{
+  position:relative;z-index:2;
+  min-height:100vh;min-height:100svh;
+  padding-bottom:2rem;
+  color:var(--ink);
+  background:linear-gradient(180deg,#000 0,rgba(0,0,0,.5) 50vh,transparent 100vh) var(--paper);
+}
+
+/* ============================================================
+   3. HEADER (always visible; glass pills, bottom bar on mobile)
+============================================================ */
+.site-header{position:sticky;top:0;z-index:30;padding-top:10px;margin-bottom:.5rem}
+.site-header .wrap{
+  border-top:1px solid var(--ink);
+  padding-top:16px;
+  display:flex;align-items:center;justify-content:space-between;
+}
+.logo{font-size:18px;font-weight:600;line-height:1.2;letter-spacing:-.02em;transition:opacity .25s ease}
+@media (min-width:768px){.logo{font-size:19px}}
+body[data-page="home"] .logo{opacity:0}
+body.scrolled .logo{opacity:1}
+.head-left{display:flex;align-items:center}
+.back{margin-left:40px;opacity:.4;transition:opacity .25s ease;display:none}
+.back::before{content:"← "}
+.back:hover{opacity:1}
+body[data-page="project"] .back{display:inline-flex}
+
+.menu{display:flex;gap:20px}
+/* dark glass pane: subtle tint, thin border, soft blur, minimal shadow */
+.menu a{
+  display:flex;align-items:center;justify-content:center;
+  height:34px;padding:0 2em;
+  background:rgba(255,255,255,.06);
+  border:1px solid rgba(255,255,255,.12);
+  box-shadow:0 1px 8px -4px rgba(0,0,0,.6);
+  -webkit-backdrop-filter:blur(14px) saturate(140%);backdrop-filter:blur(14px) saturate(140%);
+  border-radius:37px;color:#fff;
+  transition:background .3s ease,border-color .3s ease,color .3s ease;
+}
+.menu a:hover{background:rgba(255,255,255,.12);border-color:rgba(255,255,255,.2)}
+.menu li.current a{
+  background:rgba(255,255,255,.02);
+  border-color:rgba(255,255,255,.05);
+  box-shadow:none;color:rgba(255,255,255,.28);
+}
+@media (max-width:767px){
+  .site-header .wrap{justify-content:center;padding-top:6px}
+  .back{display:none!important}
+  .menu{
+    position:fixed;bottom:0;left:0;width:100%;
+    padding:1rem;gap:12px;z-index:40;
+    transition:opacity .3s ease;
+  }
+  .menu li{flex:1}
+  .menu a{height:54px}
+  /* fade only, no movement; only at the footer */
+  body.nav-hidden .menu{opacity:0;pointer-events:none}
+}
+
+/* ============================================================
+   4. PAGE INTRO
+============================================================ */
+.page-intro{margin-bottom:2rem}
+@media (min-width:768px){.page-intro{margin-top:-50px}}
+.page-title{
+  font-size:18.5vw;font-weight:600;
+  display:flex;align-items:center;justify-content:center;text-align:center;
+  letter-spacing:-.05em;line-height:.85;
+  margin-bottom:2rem;
+  text-transform:lowercase;text-wrap:balance;
+}
+@media (min-width:768px){.page-title{font-size:13vw;white-space:nowrap}}
+.page-text{
+  display:grid;grid-template-columns:repeat(12,minmax(0,1fr));
+  column-gap:1rem;text-align:center;min-height:180px;
+}
+.page-text .inner{grid-column:span 12;align-self:center}
+@media (min-width:768px){.page-text .inner{grid-column:2/12}}
+@media (min-width:1024px){.page-text .inner{grid-column:3/11}}
+@media (min-width:1280px){.page-text .inner{grid-column:4/10}}
+.page-text p+p{margin-top:.8em}
+.page-text a,.inline-link{border-bottom:1px solid var(--accent);transition:color .25s ease}
+.page-text a:hover,.inline-link:hover{color:var(--accent)}
+/* bold = highlighter mark, same weight as body */
+.page-text strong,.mark{font-weight:600;background:var(--mark);padding:0 2px}
+
+/* Wide variant: title left, text right (Info + project pages).
+   Natural casing so "Bandung" keeps its capital B. */
+.page-intro.wide{display:grid;grid-template-columns:1fr;column-gap:1rem;margin-top:0}
+.page-intro.wide .page-title{
+  display:block;min-width:0;
+  font-size:18.5vw;text-transform:none;
+  white-space:normal;text-align:left;
+  align-self:flex-start;margin-bottom:2rem;
+  overflow-wrap:normal;hyphens:none;
+}
+.page-intro.wide .page-text{display:block;text-align:left;min-height:0;padding-top:0;min-width:0}
+@media (min-width:768px){
+  .page-intro.wide{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .page-intro.wide .page-title{font-size:clamp(44px,7.5vw,130px);padding-right:1rem}
+  .page-intro.wide .page-text{padding-top:min(3.5vw,48px)}
+}
+/* Info title: big but always one line, mobile included */
+.info-intro .page-title{white-space:nowrap;font-size:15.5vw}
+@media (min-width:768px){.info-intro .page-title{font-size:clamp(44px,7.5vw,130px)}}
+
+/* ============================================================
+   5. LIST HEADING (transparent, blends into the page)
+============================================================ */
+.list-heading{
+  display:flex;align-items:center;justify-content:space-between;
+  line-height:1.2;padding-bottom:20px;
+  border-bottom:1px solid var(--ink);
+  position:relative;z-index:20;
+}
+@media (min-width:768px){
+  .list-heading{position:sticky;top:76px}
+}
+.list-heading+*{margin-top:1rem}
+.list-heading .lh-left{display:flex;align-items:center;gap:.5ch}
+.list-heading h2,.list-heading .sep,.list-heading .lh-text{color:var(--ink-light);font-size:14px}
+/* "See all" link: full white */
+.list-heading .lh-link{color:var(--ink);font-size:14px;transition:color .25s ease}
+.list-heading .lh-link:hover{color:var(--accent)}
+@media (max-width:767px){.list-heading .lh-text{display:none}}
+
+/* ============================================================
+   6. WORKS GRID (12 cols: small=5 big=7 base=6 full=12)
+   Cover ratio: small/big/base = 1:1, full = 16:9
+============================================================ */
+.works{margin-bottom:2rem}
+.grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:1rem;row-gap:2rem}
+.card{grid-column:span 12;line-height:1.25}
+@media (min-width:768px){
+  .card{grid-column:span 6}
+  .card.small{grid-column:span 5}
+  .card.big{grid-column:span 7}
+  .card.full{grid-column:span 12}
+}
+.card a{display:block}
+.card-img{position:relative;padding-top:100%;display:block;margin-bottom:12px;overflow:hidden;background:var(--mark)}
+@media (min-width:768px){
+  .card-img{margin-bottom:16px}
+  .card.full .card-img{padding-top:56.25%}
+}
+.card-img img{
+  position:absolute;top:0;left:0;width:100%;height:100%;object-fit:cover;
+  opacity:0;transition:opacity .6s ease;
+}
+.card-img img.loaded{opacity:1}
+.card a:hover .card-img img.loaded{opacity:.82}
+.card-wrap{display:grid;column-gap:1rem;grid-template-columns:repeat(12,minmax(0,1fr))}
+.card-heading{grid-column:span 6}
+.card-text{grid-column:span 6}
+.card-year{display:block}
+@media (min-width:768px){
+  .card-wrap{grid-template-columns:repeat(6,minmax(0,1fr))}
+  .card.small .card-wrap{grid-template-columns:repeat(5,minmax(0,1fr))}
+  .card.big .card-wrap{grid-template-columns:repeat(7,minmax(0,1fr))}
+  .card.full .card-wrap{grid-template-columns:repeat(12,minmax(0,1fr))}
+  .card-heading{grid-column:span 2}
+  .card-text{grid-column:5/7}
+  .card.small .card-text{grid-column:4/6}
+  .card.big .card-text{grid-column:6/8}
+  .card.full .card-text{grid-column:11/13}
+}
+
+/* ============================================================
+   7. INFO PAGE (CV rows)
+   Mobile: workplace + period share the first line, period
+   right-aligned. Location sits under the workplace, role and
+   description below. The period column sizes to its content,
+   so it never wraps or overlaps, even on narrow screens.
+   Desktop: workplace / details / period in three columns.
+============================================================ */
+.info-section{margin-bottom:2rem}
+.rows .row{
+  display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:1rem;
+  padding:.7rem 0;border-bottom:1px solid var(--line);align-items:baseline;
+}
+.row .r-title{grid-column:1;order:1;min-width:0;overflow-wrap:break-word}
+.row .r-place{display:block;color:var(--ink-light);margin-top:2px}
+.row .r-year{grid-column:2;order:2;text-align:right;color:var(--ink-light);white-space:nowrap}
+.row .r-detail{grid-column:1/-1;order:3;color:var(--ink-light);margin-top:6px;min-width:0}
+.row .r-strong{color:var(--ink)}
+@media (min-width:768px){
+  .rows .row{grid-template-columns:repeat(12,minmax(0,1fr))}
+  .row .r-title{grid-column:span 4;order:0}
+  .row .r-detail{grid-column:span 5;order:0;margin-top:0}
+  .row.no-year .r-detail{grid-column:span 8}
+  .row .r-year{grid-column:span 3;order:0}
+}
+.ext-arrow{color:var(--accent);margin-left:.4em}
+
+/* publications */
+.pub{
+  display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:1rem;
+  padding:.7rem 0;border-bottom:1px solid var(--line);
+}
+.pub-title{grid-column:span 12;font-weight:600;font-size:15px;line-height:1.35;transition:color .25s ease;overflow-wrap:break-word}
+.pub-title:hover{color:var(--accent)}
+.pub-side{grid-column:span 12;color:var(--ink-light);margin-top:4px}
+.pub-side p+p{margin-top:2px}
+.pub-read{display:inline-block;margin-top:4px;color:var(--ink);border-bottom:1px solid var(--accent);transition:color .25s ease}
+.pub-read:hover{color:var(--accent)}
+@media (min-width:768px){
+  .pub-title{grid-column:span 7}
+  .pub-side{grid-column:9/13;margin-top:0}
+}
+
+/* ============================================================
+   8. PROJECT DETAIL PAGE (uniform for every project)
+   image1 = hero 16:9, image2 + image3 = pair 1:1
+   Role row and live link render only when the data is filled.
+============================================================ */
+.lead{font-size:16px;margin-bottom:.8em}
+.meta{margin-top:1.2em;border-top:1px solid var(--line)}
+.meta .m-row{display:flex;gap:1rem;padding:.35rem 0;border-bottom:1px solid var(--line)}
+.meta .m-label{width:90px;flex:none;color:var(--ink-light)}
+.live-link{display:inline-block;margin-top:1em;border-bottom:1px solid var(--accent);transition:color .25s ease}
+.live-link:hover{color:var(--accent)}
+.figure{position:relative;overflow:hidden;background:var(--mark);margin-bottom:1rem}
+.figure img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .6s ease}
+.figure img.loaded{opacity:1}
+.figure.hero{padding-top:56.25%}
+.figure.sq{padding-top:100%;margin-bottom:0}
+.figure-row{display:grid;grid-template-columns:1fr;gap:1rem;margin-bottom:1rem}
+@media (min-width:768px){.figure-row{grid-template-columns:1fr 1fr}}
+.next-project{display:block;border-top:1px solid var(--ink);padding:1rem 0;margin-top:2rem}
+.next-project .np-label{color:var(--ink-light)}
+.next-project .np-title{
+  font-size:clamp(40px,6vw,110px);font-weight:600;text-transform:lowercase;
+  letter-spacing:-.04em;line-height:.95;margin-top:.4rem;
+  display:flex;align-items:baseline;gap:.15em;text-wrap:balance;
+}
+.next-project .np-arrow{color:var(--accent);transition:transform .35s var(--ease-out);display:inline-block}
+.next-project:hover .np-arrow{transform:translateX(.25em)}
+
+/* ============================================================
+   9. FOOTER (sticky reveal, pure black, no social links)
+============================================================ */
+.site-footer{
+  position:sticky;bottom:0;z-index:1;
+  background:#000;color:#fff;
+  border-top:1px solid rgba(255,255,255,.08);
+  padding:1rem 0;
+}
+.f-contacts{font-size:18.5vw;font-weight:600;line-height:.8;letter-spacing:-.05em;margin-bottom:6rem}
+@media (min-width:768px){.f-contacts{font-size:13vw}}
+.f-contacts li{margin-top:.2em}
+.f-contacts li:first-child{margin-top:0}
+.f-contacts a{transition:color .3s ease}
+.f-contacts a:hover{color:var(--accent)}
+.f-contacts a::after{content:"↗";font-size:24px;color:var(--accent);letter-spacing:0;margin-left:.06em}
+@media (min-width:768px){.f-contacts a::after{font-size:34px}}
+.f-bottom{display:flex;align-items:center;justify-content:flex-end}
+.f-year{opacity:.2}
+
+/* ============================================================
+   10. MOTION
+============================================================ */
+#app{transition:opacity .24s ease,transform .24s ease}
+#app.leaving{opacity:0;transform:translateY(-8px)}
+#app.entering{opacity:0;transform:translateY(12px);transition:none}
+.reveal{opacity:0;transform:translateY(18px);
+  transition:opacity .7s ease var(--d,0ms),transform .7s var(--ease-out) var(--d,0ms)}
+.reveal.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{transition:none!important;animation:none!important}
+  .reveal{opacity:1;transform:none}
+  #app.leaving,#app.entering{opacity:1;transform:none}
+}
+noscript .ns{padding:2rem 1rem;font:600 14px/1.45 sans-serif;color:#fff}
+</style>
+</head>
+<body data-page="home">
+
+<div id="loader" aria-hidden="true"><div class="bar"></div></div>
+
+<div class="layout">
+  <!-- ================= HEADER ================= -->
+  <header class="site-header">
+    <div class="container">
+      <div class="wrap">
+        <div class="head-left">
+          <p class="logo"><a href="#/" data-nav="home">velrvn</a></p>
+          <a class="back" href="#/work">Work</a>
+        </div>
+        <ul class="menu" id="menu">
+          <li data-nav="work"><a href="#/work">Work</a></li>
+          <li data-nav="info"><a href="#/info">Info</a></li>
+        </ul>
+      </div>
+    </div>
+  </header>
+
+  <!-- ================= PAGES RENDER HERE ================= -->
+  <main id="app" class="container"></main>
+</div>
+
+<!-- ================= FOOTER (sticky reveal) ================= -->
+<footer class="site-footer" id="footer">
+  <div class="container">
+    <ul class="f-contacts">
+      <li>Let’s connect</li>
+      <li><a id="email-link" href="mailto:ravindramarvel@gmail.com">Email me</a></li>
+    </ul>
+    <div class="f-bottom">
+      <p class="f-year">© 2027</p>
+    </div>
+  </div>
+</footer>
+
+<noscript><div class="ns">This portfolio needs JavaScript to navigate. Email me instead: ravindramarvel@gmail.com</div></noscript>
+
+<script>
+/* ############################################################
+   DATA. EDIT EVERYTHING HERE, NOTHING ELSE NEEDS TO CHANGE.
+############################################################ */
+
+const IMG_EXT = ".png";   // image format inside every project folder
+const HOME_COUNT = 2;     // how many newest projects show on the home page
+
+const CONFIG = {
+  name: "Marvel Ravindra",
+  alias: "velrvn",
+  intro: `I design and create websites for brands, businesses and communities. Made to look clean, feel smooth, and let the story come first.`,
+  email: "ravindramarvel@gmail.com"
+};
+
+/* ============================================================
+   WORKS DATA (feeds the HOME grid + WORK page + DETAIL pages)
+
+   ORDER: NEWEST FIRST. The top entry is the most recent.
+   Home shows the first HOME_COUNT entries. Work page shows all.
+
+   HIDE / SHOW on the detail page:
+     role: ""   -> hides the Role row
+     live: ""   -> hides the "Visit live site" link
+   Fill them in to show, leave empty to hide.
+
+   IMAGES: each project needs a folder (the "folder" value)
+   next to index.html containing exactly:
+     cover.png   card thumbnail
+                 size small/big/base -> 1:1  (1600x1600)
+                 size full           -> 16:9 (1600x900)
+     image1.png  detail hero         -> 16:9 (1600x900)
+     image2.png  detail pair left    -> 1:1  (1600x1600)
+     image3.png  detail pair right   -> 1:1  (1600x1600)
+
+   TO ADD A PROJECT: copy this block to the TOP of the array:
+
+   {
+     slug: "new-project",          // url: #/work/new-project
+     folder: "new-project",        // image folder name
+     title: "New Project",
+     year: "2026",
+     size: "small",                // small | big | full
+     category: "Brand landing page",
+     tagline: "One short line for the card.",
+     role: "Design & development", // "" hides the Role row
+     live: "https://example.com",  // "" hides the live site link
+     desc: [
+       "Detail paragraph one.",
+       "Detail paragraph two."
+     ]
+   },
+============================================================ */
+const WORKS = [
+  {
+    slug: "sudirman-badminton-club", folder: "sbc", title: "Sudirman Badminton Club", year: "2026", size: "small",
+    category: "Club website & tournament system",
+    tagline: "Your Smash Perfected",
+    role: "Design & development",
+    live: "https://sbc.web.id",
+    desc: [
+      "The club needed a public homepage for their community. I designed and launched the official venue website, built for clear general information about the club.",
+      "Alongside it, a custom tournament system handles registration, match scheduling, brackets and live scores. Events that used to run on spreadsheets and group chats now run from one link."
+    ]
+  },
+  { // Copy is placeholder, adjust to the actual brief.
+    slug: "liebefelds", folder: "liebefelds", title: "Liebefeld’s", year: "2026", size: "big",
+    category: "Brand landing page",
+    tagline: "Indonesia's First Authentic Engadin",
+    role: "Design & development",
+    live: "https://example.com", // placeholder. Real URL, or "" to hide.
+    desc: [
+      "Liebefeld’s is a pastry brand who makes Engadiner Nusstorte, a legendary pastry from the Engadin valley of Switzerland.",
+      "Designed a focused landing page that pairs editorial storytelling with clear product hierarchy, turning alpine tradition into an intuitive ordering experience."
+    ]
+  },
+  { // NEWEST. Proof of concept, no database yet.
+    slug: "mesa", folder: "mesa", title: "mesa", year: "2026", size: "big",
+    category: "POS system · Proof of concept",
+    tagline: "A Restaurant Point Of Sale System",
+    role: "Concept, design & development",
+    live: "mesa.velrvn.com",
+    desc: [
+      "a take on a visual point of sales system — the layout, the orders, the kitchen and the payment, in one place."
+    ]
+  },
+  { // OLDEST
+    slug: "healthylift", folder: "healthylift", title: "HealthyLift", year: "2026", size: "small",
+    category: "Community management platform",
+    tagline: "Badminton Sessions & Attendance App.",
+    role: "",
+    live: "", // no public URL yet, link hidden. Add URL to show it.
+    desc: [
+      "Local sports communities were tracking attendance, rotations and payments by hand. HealthyLift automates the daily session: who showed up, who plays next, how many shuttlecocks were used, and what everyone owes.",
+      "A responsive web app that keeps every session fair and transparent, from the first check-in to the final split."
+    ]
+  }
+];
+
+/* ============================================================
+   INFO DATA (the Info / CV page)
+============================================================ */
+const INFO = {
+  title: "About me",
+  paragraphs: [
+    `I’m Marvel Ravindra Dioputra, a frontend web developer from Bandung. I design and build websites and web systems, from the first idea to the day they go live.`,
+    `My work experience spans e-commerce storefronts and healthcare platforms, building interfaces that real customers and patients rely on every day.`,
+    `I care about <strong>first impressions</strong>: how a page looks, how it moves, and how people see the site the moment it loads.`
+  ],
+  cta: `Got any ideas?`,
+  education: [
+    {
+      degree: "Bachelor’s Degree",
+      field: "Computer Science",
+      school: "Universitas Pendidikan Indonesia",
+      location: "Bandung, Indonesia",
+      extra: "Faculty of Mathematics and Natural Science Education · GPA 3.85 / 4.00",
+      period: "2022 – 2026"
+    }
+  ],
+  experience: [
+    {
+      company: "PT. Periksa Solusi Indonesia",
+      location: "South Jakarta, Indonesia",
+      role: "Frontend Developer (Internship)",
+      period: "Feb 2025 – Jul 2026",
+      desc: "Patients needed a simpler way to navigate healthcare on any device. I built responsive Angular components for Periksa.id’s web and mobile apps, connected them to backend APIs so patient and clinical data stays in sync in real time, and worked with cross-functional teams to keep everything fast and consistent across screens."
+    },
+    {
+      company: "PT. Periksa Solusi Indonesia",
+      location: "South Jakarta, Indonesia",
+      role: "Fullstack Developer (Freelance)",
+      period: "Nov 2024 – Feb 2025",
+      desc: "Clinics were still running intake on paper, and it slowed every visit down. I built and shipped five or more custom clinical forms a week in PHP and CodeIgniter 4, added cloud storage and electronic signatures, and turned paper intake into secure digital workflows that cut processing time by up to 80%."
+    },
+    {
+      company: "PT. Top Tekno Indo (HEJOTEKNO)",
+      location: "Bandung, Indonesia",
+      role: "Frontend Web Developer",
+      period: "Mar 2024 – Jun 2024",
+      desc: "The company needed one place where people could get to know the brand and buy its products. I designed and built a combined corporate profile and storefront with intuitive product browsing and a smooth checkout, backed by a Laravel and MySQL catalog that keeps inventory and orders accurate."
+    }
+  ],
+  skills: [
+    ["Technical & Web", "HTML, CSS, JavaScript, PHP, SQL, Laravel, CodeIgniter 4, Angular, UI/UX Design, Digital Troubleshooting"],
+    ["Software & Tools", "Microsoft Office (Excel, Word), Google Workspace (Sheets, Docs), Visual Studio Code, GitHub, DBeaver, phpMyAdmin"],
+    ["Operational & Interpersonal", "Customer-Focused Service, Team Collaboration, Time Management, Fast-Paced Adaptability, Attention to Detail, Problem-Solving, Bilingual (Indonesian & English)"]
+  ],
+  publications: [
+    {
+      title: "The Role of Gamification Mechanisms in CRM Systems in Enhancing Customer Loyalty: A Systematic Literature Review",
+      authors: "Marvel Ravindra Dioputra, Herbert Siregar",
+      venue: "Jurnal Indonesia Sosial Sains, Vol. 7 No. 3, pp. 759–771",
+      year: "2026",
+      url: "https://www.jiss.publikasiindonesia.id.solusipublish.com/index.php/jiss/article/view/2254",
+      readUrl: "https://www.jiss.publikasiindonesia.id.solusipublish.com/index.php/jiss/article/view/2254/2764"
+    }
+  ],
+  elsewhere: [
+    ["Email", "ravindramarvel@gmail.com", "mailto:ravindramarvel@gmail.com"],
+    ["LinkedIn", "/in/rdmrvl", "https://www.linkedin.com/in/rdmrvl/"],
+    ["Instagram", "@velrvn", "https://www.instagram.com/velrvn/"] // handle still a placeholder
+  ]
+};
+
+/* ============================================================
+   SHARED HELPERS
+============================================================ */
+// image paths are derived from the project's folder automatically
+const imgFor = (w) => ({
+  cover: `${w.folder}/cover${IMG_EXT}`,
+  hero:  `${w.folder}/image1${IMG_EXT}`,
+  shots: [`${w.folder}/image2${IMG_EXT}`, `${w.folder}/image3${IMG_EXT}`]
+});
+
+const cardHTML = (w) => `
+  <article class="card ${w.size} reveal">
+    <a href="#/work/${w.slug}">
+      <span class="card-img"><img src="${imgFor(w).cover}" alt="${w.title}, ${w.category}" loading="lazy" decoding="async"/></span>
+      <span class="card-wrap">
+        <span class="card-heading"><span class="card-year">${w.year}</span><span>${w.title}</span></span>
+        <span class="card-text">${w.tagline}</span>
+      </span>
+    </a>
+  </article>`;
+
+const gridHTML = (list) => `<div class="grid">${list.map(cardHTML).join("")}</div>`;
+
+const listHeadingHTML = (title, link, text) => `
+  <div class="list-heading reveal">
+    <div class="lh-left">
+      <h2>${title}</h2>
+      ${link ? `<span class="sep">/</span><a class="lh-link" href="${link.href}">${link.label}</a>` : ""}
+    </div>
+    ${text ? `<p class="lh-text">${text}</p>` : ""}
+  </div>`;
+
+const introHTML = (title, inner, wide = false, extraClass = "") => `
+  <div class="page-intro${wide ? " wide" : ""}${extraClass ? " " + extraClass : ""}">
+    <h1 class="page-title reveal">${title}</h1>
+    <div class="page-text"><div class="inner reveal">${inner}</div></div>
+  </div>`;
+
+/* ============================================================
+   ★★★ HOME SECTION ★★★
+   Shows the intro + the HOME_COUNT newest projects.
+============================================================ */
+const homeHTML = () => `
+  ${introHTML(CONFIG.name, `<p>${CONFIG.intro}</p>`)}
+  <section class="works">
+    ${listHeadingHTML("Works", {href:"#/work", label:"See all →"}, "Recent works.")}
+    ${gridHTML(WORKS.slice(0, HOME_COUNT))}
+  </section>`;
+
+/* ============================================================
+   ★★★ WORK SECTION (list page: every project) ★★★
+============================================================ */
+const workHTML = () => `
+  ${introHTML("works", `<p>Some works that I’ve designed and developed.</p>`)}
+  <section class="works">${gridHTML(WORKS)}</section>`;
+
+/* ============================================================
+   ★★★ WORK DETAIL SECTION (one project page) ★★★
+   Uniform layout for every project:
+   intro + meta, hero (image1), pair (image2 + image3), next link.
+   Role row: renders only when w.role has text.
+   Live link: renders only when w.live has a URL.
+============================================================ */
+const projectHTML = (w) => {
+  const next = WORKS[(WORKS.indexOf(w) + 1) % WORKS.length];
+  const im = imgFor(w);
+  return `
+  <div class="page-intro wide">
+    <h1 class="page-title reveal">${w.title}</h1>
+    <div class="page-text"><div class="inner reveal">
+      <p class="lead">${w.tagline}</p>
+      ${w.desc.map(p => `<p>${p}</p>`).join("")}
+      <div class="meta">
+        <div class="m-row"><span class="m-label">Year</span><span>${w.year}</span></div>
+        <div class="m-row"><span class="m-label">Type</span><span>${w.category}</span></div>
+        ${w.role ? `<div class="m-row"><span class="m-label">Role</span><span>${w.role}</span></div>` : ""}
+      </div>
+      ${w.live ? `<a class="live-link" href="${w.live}" target="_blank" rel="noopener">Visit live site ↗</a>` : ""}
+    </div></div>
+  </div>
+  <figure class="figure hero reveal"><img src="${im.hero}" alt="${w.title}, overview" decoding="async"/></figure>
+  <div class="figure-row">
+    ${im.shots.map(s => `<figure class="figure sq reveal"><img src="${s}" alt="${w.title}, detail" loading="lazy" decoding="async"/></figure>`).join("")}
+  </div>
+  <a class="next-project reveal" href="#/work/${next.slug}">
+    <span class="np-label">Next project</span>
+    <span class="np-title">${next.title}<span class="np-arrow">→</span></span>
+  </a>`;
+};
+
+/* ============================================================
+   ★★★ INFO SECTION (the CV page) ★★★
+============================================================ */
+const infoHTML = () => `
+  ${introHTML(INFO.title,
+    INFO.paragraphs.map(p => `<p>${p}</p>`).join("") +
+    `<p>${INFO.cta} <a class="inline-link" href="mailto:${CONFIG.email}">Say hi</a>.</p>`,
+    true, "info-intro")}
+  <section class="info-section">
+    ${listHeadingHTML("Education")}
+    <div class="rows">${INFO.education.map(e => `
+      <div class="row reveal">
+        <span class="r-title">${e.degree}</span>
+        <span class="r-detail"><span class="r-strong">${e.field}</span><br>${e.school}<span class="r-place">${e.location}</span>${e.extra}</span>
+        <span class="r-year">${e.period}</span>
+      </div>`).join("")}
+    </div>
+  </section>
+  <section class="info-section">
+    ${listHeadingHTML("Experience")}
+    <div class="rows">${INFO.experience.map(e => `
+      <div class="row reveal">
+        <span class="r-title">${e.company}<span class="r-place">${e.location}</span></span>
+        <span class="r-detail"><span class="r-strong">${e.role}</span><br>${e.desc}</span>
+        <span class="r-year">${e.period}</span>
+      </div>`).join("")}
+    </div>
+  </section>
+  <section class="info-section">
+    ${listHeadingHTML("Skills")}
+    <div class="rows">${INFO.skills.map(s => `
+      <div class="row no-year reveal">
+        <span class="r-title">${s[0]}</span>
+        <span class="r-detail">${s[1]}</span>
+      </div>`).join("")}
+    </div>
+  </section>
+  <section class="info-section">
+    ${listHeadingHTML("Publications")}
+    <div>${INFO.publications.map(p => `
+      <div class="pub reveal">
+        <a class="pub-title" href="${p.url}" target="_blank" rel="noopener">${p.title}<span class="ext-arrow">↗</span></a>
+        <div class="pub-side">
+          <p>${p.authors}</p>
+          <p>${p.venue}</p>
+          <p>${p.year}</p>
+          <a class="pub-read" href="${p.readUrl}" target="_blank" rel="noopener">Read paper ↗</a>
+        </div>
+      </div>`).join("")}
+    </div>
+  </section>
+  <section class="info-section">
+    ${listHeadingHTML("Elsewhere")}
+    <div class="rows">${INFO.elsewhere.map(e => `
+      <div class="row no-year reveal">
+        <span class="r-title"><a href="${e[2]}" ${e[2].startsWith("mailto:") ? "" : 'target="_blank" rel="noopener"'}>${e[0]}<span class="ext-arrow">↗</span></a></span>
+        <span class="r-detail">${e[1]}</span>
+      </div>`).join("")}
+    </div>
+  </section>`;
+
+const notFoundHTML = () => `
+  ${introHTML("lost?", `<p>This page doesn’t exist. <a class="inline-link" href="#/">Go home</a> or <a class="inline-link" href="#/work">see the work</a>.</p>`)}`;
+
+/* ============================================================
+   ROUTER + TRANSITIONS (title tag stays "Marvel Ravindra")
+============================================================ */
+const RM = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+const app = document.getElementById("app");
+const footer = document.getElementById("footer");
+const barEl = document.querySelector("#loader .bar");
+let currentHash = null, navToken = 0;
+
+const wait = (ms) => new Promise(r => setTimeout(r, ms));
+
+function resolve(hash){
+  const path = (hash || "#/").replace(/^#/, "");
+  if (path === "/" || path === "") return { page:"home", html:homeHTML(), images:WORKS.slice(0,HOME_COUNT).map(w=>imgFor(w).cover) };
+  if (path === "/work") return { page:"work", html:workHTML(), images:WORKS.slice(0,2).map(w=>imgFor(w).cover) };
+  if (path === "/info") return { page:"info", html:infoHTML(), images:[] };
+  const m = path.match(/^\/work\/([\w-]+)$/);
+  if (m){
+    const w = WORKS.find(x => x.slug === m[1]);
+    if (w) return { page:"project", html:projectHTML(w), images:[imgFor(w).hero] };
+  }
+  return { page:"404", html:notFoundHTML(), images:[] };
+}
+
+/* --- top progress bar --- */
+const bar = {
+  t:null,
+  start(){
+    clearTimeout(this.t);
+    barEl.style.transition = "none";
+    barEl.style.transform = "scaleX(.06)";
+    barEl.style.opacity = "1";
+    void barEl.offsetWidth;
+    barEl.style.transition = RM ? "none" : "transform 9s cubic-bezier(.05,.7,.1,1)";
+    barEl.style.transform = "scaleX(.82)";
+  },
+  done(){
+    barEl.style.transition = RM ? "none" : "transform .22s ease-out";
+    barEl.style.transform = "scaleX(1)";
+    this.t = setTimeout(() => {
+      barEl.style.opacity = "0";
+      setTimeout(() => { barEl.style.transition = "none"; barEl.style.transform = "scaleX(0)"; }, 320);
+    }, RM ? 0 : 260);
+  }
+};
+
+/* --- wait for key images before fading the new page in --- */
+function preload(urls, cap = 1000){
+  if (!urls.length || RM) return Promise.resolve();
+  const loads = Promise.all(urls.map(u => new Promise(res => {
+    const im = new Image(); im.onload = im.onerror = res; im.src = u;
+  })));
+  return Promise.race([loads, wait(cap)]);
+}
+
+/* --- image fade-in; missing files stay as dark placeholder blocks --- */
+function bindImages(scope){
+  scope.querySelectorAll("img").forEach(img => {
+    if (img.complete && img.naturalWidth) img.classList.add("loaded");
+    else {
+      img.addEventListener("load", () => img.classList.add("loaded"), { once:true });
+      img.addEventListener("error", () => { img.style.display = "none"; }, { once:true });
+    }
+  });
+}
+
+let io = null;
+function setupReveals(scope){
+  if (io) io.disconnect();
+  const els = [...scope.querySelectorAll(".reveal")];
+  els.forEach((el, i) => el.style.setProperty("--d", `${(i % 5) * 60}ms`));
+  if (RM){ els.forEach(el => el.classList.add("in")); return; }
+  io = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting){ e.target.classList.add("in"); io.unobserve(e.target); } });
+  }, { threshold:.05, rootMargin:"0px 0px -6% 0px" });
+  els.forEach(el => io.observe(el));
+}
+
+function updateNav(page){
+  document.querySelectorAll(".menu li").forEach(li => {
+    const active = li.dataset.nav === page || (page === "project" && li.dataset.nav === "work");
+    li.classList.toggle("current", active);
+    const a = li.querySelector("a");
+    active ? a.setAttribute("aria-current","page") : a.removeAttribute("aria-current");
+  });
+}
+
+async function go(hash, first = false){
+  const token = ++navToken;
+  const target = resolve(hash);
+  currentHash = hash;
+  bar.start();
+
+  if (!first){
+    app.classList.add("leaving");
+    await wait(RM ? 0 : 240);
+    await preload(target.images);
+    if (token !== navToken) return; // a newer navigation took over
+  }
+
+  document.body.dataset.page = target.page;
+  app.innerHTML = target.html;
+  window.scrollTo(0, 0);
+  updateNav(target.page);
+  bindImages(app);
+  setupReveals(app);
+
+  // reset nav state on every page change
+  navHidden = false;
+  document.body.classList.remove("nav-hidden", "scrolled");
+
+  app.classList.remove("leaving");
+  app.classList.add("entering");
+  requestAnimationFrame(() => requestAnimationFrame(() => app.classList.remove("entering")));
+  bar.done();
+}
+
+window.addEventListener("hashchange", () => {
+  if (location.hash === currentHash) return;
+  go(location.hash || "#/");
+});
+
+/* ============================================================
+   SCROLL: logo reveal + mobile pill fade at the footer.
+   The top header never hides. Only the mobile bottom pills
+   fade once the footer starts revealing, with a hysteresis
+   band so they never flicker at the boundary.
+============================================================ */
+let navHidden = false, ticking = false;
+window.addEventListener("scroll", () => {
+  if (ticking) return;
+  ticking = true;
+  requestAnimationFrame(() => {
+    const y = window.scrollY;
+    document.body.classList.toggle("scrolled", y > 30);
+    const footerTop = document.documentElement.scrollHeight - footer.offsetHeight;
+    const edge = window.innerHeight + y;
+    if (!navHidden && edge > footerTop + 60) navHidden = true;
+    else if (navHidden && edge < footerTop + 20) navHidden = false;
+    document.body.classList.toggle("nav-hidden", navHidden);
+    ticking = false;
+  });
+}, { passive:true });
+
+/* ============================================================
+   BOOT
+============================================================ */
+document.querySelector(".logo a").textContent = CONFIG.alias;
+document.getElementById("email-link").href = "mailto:" + CONFIG.email;
+(function boot(){
+  document.body.dataset.page = resolve(location.hash || "#/").page;
+  bar.start();
+  const fontsReady = ("fonts" in document) ? document.fonts.ready : Promise.resolve();
+  Promise.race([fontsReady, wait(700)]).then(() => go(location.hash || "#/", true));
+})();
+</script>
+</body>
+</html>
